@@ -1,69 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SK Global Market — Shop worldwide, discover products and open your own global store.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SK Global Market — Buy, Sell and Grow Globally.">
 <meta name="theme-color" content="#080808">
 <title>SK Global Market | Buy • Sell • Grow Globally</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#080808;--panel:#111;--gold:#d4a338;--light:#ffe28a;--muted:#aaa;--line:#302817}
+:root{
+ --bg:#080808;
+ --panel:#141414;
+ --gold:#d4a338;
+ --light:#ffe28a;
+ --muted:#aaa;
+ --line:#302817;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#fff;font-family:Poppins,Arial,sans-serif}
+body{
+ margin:0;background:var(--bg);color:white;
+ font-family:Poppins,Arial,sans-serif
+}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
-button,.btn{background:linear-gradient(110deg,#a87513,#ffe28a,#b78319);color:#090909;border:0;border-radius:7px;padding:12px 18px;font-weight:700;cursor:pointer}
+button,.btn{
+ display:inline-block;
+ background:linear-gradient(110deg,#a87513,#ffe28a,#b78319);
+ color:#090909;border:0;border-radius:7px;
+ padding:12px 18px;font-weight:700;cursor:pointer
+}
 button:hover,.btn:hover{filter:brightness(1.12)}
-header{position:sticky;top:0;z-index:10;background:#080808ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.top{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-family:"Playfair Display",serif;color:var(--light);font-size:23px;font-weight:bold}
-.brand small{display:block;font:10px Poppins;letter-spacing:3px;color:#ddd}
-nav{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#eee}
+.outline{
+ background:transparent;color:var(--light);
+ border:1px solid var(--gold)
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#080808ed;border-bottom:1px solid var(--line);
+ backdrop-filter:blur(12px)
+}
+.top{
+ max-width:1200px;margin:auto;padding:14px 18px;
+ display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.brand{
+ font-family:"Playfair Display",serif;
+ color:var(--light);font-size:23px;font-weight:bold
+}
+.brand small{
+ display:block;font:10px Poppins;letter-spacing:3px;color:#ddd
+}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:12px}
 nav a:hover{color:var(--light)}
-.wrap{max-width:1200px;margin:auto;padding:25px 18px}
-.hero{padding:65px 20px;text-align:center;background:radial-gradient(ellipse at top,#493714 0%,#171109 35%,#080808 75%);border-bottom:1px solid var(--line)}
-.hero h1{font:700 clamp(34px,7vw,64px) "Playfair Display",serif;color:var(--light);margin:10px}
+.hero{
+ padding:65px 20px;text-align:center;
+ background:radial-gradient(ellipse at top,#493714,#171109 45%,#080808 80%);
+ border-bottom:1px solid var(--line)
+}
+.hero h1{
+ font:700 clamp(34px,7vw,64px) "Playfair Display",serif;
+ color:var(--light);margin:12px
+}
 .hero p{color:#ddd;line-height:1.8}
 .kicker{color:var(--gold);letter-spacing:3px;font-size:12px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-.outline{border:1px solid var(--gold);background:transparent;color:var(--light)}
-h2{font:700 29px "Playfair Display",serif;color:var(--light)}
+.actions{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin-top:25px
+}
+.wrap{max-width:1200px;margin:auto;padding:25px 18px}
 .section{padding:30px 0;border-bottom:1px solid #282116}
+h2{font:700 29px "Playfair Display",serif;color:var(--light)}
 .muted{color:var(--muted);font-size:13px;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#171717,#0e0e0e);border:1px solid var(--line);border-radius:12px;padding:17px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:16px
+}
+.card{
+ background:linear-gradient(145deg,#171717,#0e0e0e);
+ border:1px solid var(--line);border-radius:12px;padding:17px
+}
 .category{font-size:30px;color:var(--gold)}
 .card h3{color:var(--light);margin:8px 0}
-input,select,textarea{width:100%;padding:12px;background:#090909;color:white;border:1px solid #51401f;border-radius:7px;margin:6px 0 13px}
+input,select,textarea{
+ width:100%;padding:12px;background:#090909;color:white;
+ border:1px solid #51401f;border-radius:7px;margin:6px 0 13px
+}
 textarea{min-height:90px;resize:vertical}
 label{font-size:12px;color:#ddd}
 form{max-width:650px}
-.product img{width:100%;height:155px;object-fit:cover;border-radius:8px;background:#222}
-.price{font-size:19px;color:var(--light);font-weight:700}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
+.product img{
+ width:100%;height:155px;object-fit:cover;
+ border-radius:8px;background:#222
+}
+.price{font-size:19px;color:var(--light);font-weight:700}
+.notice{
+ border:1px solid #80601f;padding:13px;border-radius:8px;
+ color:#e9d49d;font-size:12px;line-height:1.7
+}
 footer{text-align:center;padding:35px 15px;color:#aaa;font-size:12px}
-.notice{border:1px solid #80601f;padding:13px;border-radius:8px;color:#e9d49d;font-size:12px;line-height:1.7}
 #status{padding:10px;color:var(--light);font-size:13px}
-.hidden{display:none}
-@media(max-width:650px){.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:45px 15px}}
+@media(max-width:650px){
+ .top{align-items:flex-start;flex-direction:column}
+ nav{gap:12px}
+ .hero{padding:45px 15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="top">
-  <a class="brand" href="#home">🌍 SK GLOBAL MARKET<small>BUY • SELL • GROW GLOBALLY</small></a>
+  <a class="brand" href="#home">
+   🌍 SK GLOBAL MARKET
+   <small>BUY • SELL • GROW GLOBALLY</small>
+  </a>
   <nav>
-   <a href="#home">Home</a><a href="#categories">Categories</a>
-   <a href="#products">Shop</a><a href="#seller">Open a Shop</a>
-   <a href="#account">Account</a><a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+   <a href="#home">Home</a>
+   <a href="#categories">Categories</a>
+   <a href="#products">Shop</a>
+   <a href="#seller">Open a Shop</a>
+   <a href="#account">Account</a>
+   <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
    <a href="#contact">Contact</a>
-  </nav>³in 
+  </nav>
  </div>
 </header>
 
@@ -78,252 +147,480 @@ footer{text-align:center;padding:35px 15px;color:#aaa;font-size:12px}
 </section>
 
 <main class="wrap">
- <section class="section" id="categories">
-  <h2>Explore Categories</h2>
-  <p class="muted">Discover products from shops around the world.</p>
-  <div class="grid">
-   <a class="card" href="#products" onclick="chooseCategory('Electronics')"><div class="category">📱</div><h3>Electronics</h3></a>
-   <a class="card" href="#products" onclick="chooseCategory('Fashion')"><div class="category">👗</div><h3>Fashion</h3></a>
-   <a class="card" href="#products" onclick="chooseCategory('Home & Living')"><div class="category">🏠</div><h3>Home & Living</h3></a>
-   <a class="card" href="#products" onclick="chooseCategory('Beauty')"><div class="category">✨</div><h3>Beauty</h3></a>
-   <a class="card" href="#products" onclick="chooseCategory('Sports')"><div class="category">⚽</div><h3>Sports</h3></a>
-   <a class="card" href="#products" onclick="chooseCategory('All')"><div class="category">🌐</div><h3>All Products</h3></a>
-  </div>
- </section>
 
- <section class="section" id="products">
-  <h2>Global Shopping Store</h2>
+<section class="section" id="categories">
+ <h2>Explore Categories</h2>
+ <p class="muted">Discover products from shops around the world.</p>
+ <div class="grid">
+  <a class="card" href="#products" onclick="chooseCategory('Electronics')">
+   <div class="category">📱</div><h3>Electronics</h3>
+  </a>
+  <a class="card" href="#products" onclick="chooseCategory('Fashion')">
+   <div class="category">👗</div><h3>Fashion</h3>
+  </a>
+  <a class="card" href="#products" onclick="chooseCategory('Home & Living')">
+   <div class="category">🏠</div><h3>Home & Living</h3>
+  </a>
+  <a class="card" href="#products" onclick="chooseCategory('Beauty')">
+   <div class="category">✨</div><h3>Beauty</h3>
+  </a>
+  <a class="card" href="#products" onclick="chooseCategory('Sports')">
+   <div class="category">⚽</div><h3>Sports</h3>
+  </a>
+  <a class="card" href="#products" onclick="chooseCategory('All')">
+   <div class="category">🌐</div><h3>All Products</h3>
+  </a>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <h2>Global Shopping Store</h2>
+ <div class="row">
+  <input id="search" placeholder="Search products..." oninput="renderProducts()">
+  <select id="categoryFilter" onchange="renderProducts()">
+   <option value="All">All Categories</option>
+   <option>Electronics</option>
+   <option>Fashion</option>
+   <option>Home & Living</option>
+   <option>Beauty</option>
+   <option>Sports</option>
+  </select>
+ </div>
+ <div id="productList" class="grid"></div>
+ <p id="productStatus" class="muted">Connecting to marketplace...</p>
+</section>
+
+<section class="section" id="seller">
+ <h2>Become a Global Seller</h2>
+ <p class="muted">Register your shop and introduce your products worldwide.</p>
+
+ <form id="sellerForm">
+  <label>Shop Name</label>
+  <input name="shop_name" required placeholder="Your shop name">
+
+  <label>Owner Name</label>
+  <input name="owner_name" required placeholder="Full name">
+
+  <label>Email Address</label>
+  <input name="email" type="email" required placeholder="Email">
+
+  <label>Country</label>
+  <input name="country" required placeholder="Your country">
+
+  <label>WhatsApp Number</label>
+  <input name="whatsapp" required placeholder="International number">
+
+  <label>Shop Description</label>
+  <textarea name="description" placeholder="Describe your shop"></textarea>
+
+  <div class="notice">
+   Minimum shop opening registration fee: PKR 1,000.
+   Application approval and payment verification are subject to management review.
+  </div>
+
+  <p><button type="submit">Submit Seller Application</button></p>
+ </form>
+ <p id="sellerStatus" class="muted"></p>
+</section>
+
+<section class="section" id="account">
+ <h2>Buyer Account</h2>
+ <p class="muted">Create an account or sign in to continue shopping.</p>
+
+ <form id="authForm">
+  <label>Email</label>
+  <input id="authEmail" type="email" required placeholder="Your email">
+
+  <label>Password</label>
+  <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters">
+
   <div class="row">
-   <input id="search" placeholder="Search products..." oninput="renderProducts()">
-   <select id="categoryFilter" onchange="renderProducts()">
-    <option value="All">All Categories</option>
-    <option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty</option><option>Sports</option>
-   </select>
+   <button type="submit">Sign In</button>
+   <button type="button" class="outline" onclick="signUp()">Create Account</button>
   </div>
-  <div id="productList" class="grid"></div>
-  <p id="productStatus" class="muted">Connect the marketplace database to load live products.</p>
- </section>
+ </form>
 
- <section class="section" id="seller">
-  <h2>Become a Global Seller</h2>
-  <p class="muted">Register your shop and introduce your products to customers worldwide.</p>
-  <form id="sellerForm">
-   <label>Shop Name</label><input name="shop_name" required placeholder="Your shop name">
-   <label>Owner Name</label><input name="owner_name" required placeholder="Full name">
-   <label>Email Address</label><input name="email" type="email" required placeholder="Email">
-   <label>Country</label><input name="country" required placeholder="Your country">
-   <label>WhatsApp Number</label><input name="whatsapp" required placeholder="International number">
-   <label>Shop Description</label><textarea name="description" placeholder="Describe your shop and products"></textarea>
-   <div class="notice">Shop opening registration fee: PKR 1,000 minimum. Registration and payment verification must be completed before a shop is approved.</div>
-   <p><button type="submit">Submit Seller Application</button></p>
-  </form>
-  <p id="sellerStatus" class="muted"></p>
- </section>
+ <p id="authStatus" class="muted"></p>
+ <button class="outline" onclick="signOut()">Sign Out</button>
+</section>
 
- <section class="section" id="account">
-  <h2>Buyer Account</h2>
-  <p class="muted">Create an account or sign in to continue shopping.</p>
-  <form id="authForm">
-   <label>Email</label><input id="authEmail" type="email" required placeholder="Your email">
-   <label>Password</label><input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters">
-   <div class="row">
-    <button type="submit">Sign In</button>
-    <button type="button" class="outline" onclick="signUp()">Create Account</button>
-   </div>
-  </form>
-  <p id="authStatus" class="muted"></p>
-  <button class="outline" onclick="signOut()">Sign Out</button>
- </section>
+<section class="section" id="cart">
+ <h2>Your Shopping Cart</h2>
+ <div id="cartItems" class="card">Your cart is empty.</div>
+ <p id="cartTotal" class="price"></p>
+ <button onclick="checkout()">Continue to Checkout</button>
+ <p class="muted">
+  Real orders and payments require secure backend integration.
+ </p>
+</section>
 
- <section class="section" id="cart">
-  <h2>Your Shopping Cart</h2>
-  <div id="cartItems" class="card">Your cart is empty.</div>
-  <p id="cartTotal" class="price"></p>
-  <button onclick="checkout()">Continue to Checkout</button>
-  <p class="muted">Orders and payments can only be confirmed after secure backend and payment integration are configured.</p>
- </section>
+<section class="section" id="commission">
+ <h2>Marketplace Commission Calculator</h2>
+ <label>Product Sale Amount (PKR)</label>
+ <input id="saleAmount" type="number" min="0" placeholder="Enter sale amount" oninput="calculate()">
 
- <section class="section" id="commission">
-  <h2>Marketplace Commission Calculator</h2>
-  <label>Product Sale Amount (PKR)</label>
-  <input id="saleAmount" type="number" min="0" placeholder="Enter sale amount" oninput="calculate()">
-  <div class="grid">
-   <div class="card"><p class="muted">Marketplace share (10%)</p><div class="price" id="marketShare">PKR 0</div></div>
-   <div class="card"><p class="muted">Seller share (90%)</p><div class="price" id="sellerShare">PKR 0</div></div>
-  </div>
- </section>
-
- <section class="section" id="payments">
-  <h2>Payment Information</h2>
+ <div class="grid">
   <div class="card">
-   <p class="muted">Easypaisa contact number</p>
-   <div class="price">0312 9438890</div>
-   <p>Account name: SHAHZAD KHAN</p>
-   <div class="notice">Payment instructions and merchant verification will be updated after the official merchant account and secure payment integration are ready. Do not treat this page as proof of payment or an active automated payout system.</div>
+   <p class="muted">Marketplace share (10%)</p>
+   <div class="price" id="marketShare">PKR 0</div>
   </div>
- </section>
-
- <section class="section" id="contact">
-  <h2>Management & Contact</h2>
   <div class="card">
-   <div class="kicker">MANAGEMENT AUDIT OFFICER</div>
-   <h3>SHAHZAD KHAN</h3>
-   <p class="muted">WhatsApp: 0312 9438890</p>
-   <p><a class="btn" href="https://wa.me/923129438890" target="_blank" rel="noopener">Contact on WhatsApp</a></p>
-   <p><a class="btn outline" href="https://www.facebook.com/share/1JS2rJkA2K/" target="_blank" rel="noopener">Facebook Page</a></p>
+   <p class="muted">Seller share (90%)</p>
+   <div class="price" id="sellerShare">PKR 0</div>
   </div>
- </section>
+ </div>
+</section>
+
+<section class="section" id="payments">
+ <h2>Payment Information</h2>
+ <div class="card">
+  <p class="muted">Easypaisa Merchant QR</p>
+  <div class="notice">
+   Official merchant QR will be displayed here after merchant account verification.
+   Please do not send payments using an unverified QR.
+  </div>
+  <p>Account holder: SHAHZAD KHAN</p>
+  <p class="muted">
+   Automated payment verification and seller payouts are not yet activated.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <h2>Management & Contact</h2>
+ <div class="card">
+  <div class="kicker">MANAGEMENT AUDIT OFFICER</div>
+  <h3>SHAHZAD KHAN</h3>
+  <p class="muted">WhatsApp: 0312 9438890</p>
+  <p>
+   <a class="btn" href="https://wa.me/923129438890" target="_blank" rel="noopener">
+    Contact on WhatsApp
+   </a>
+  </p>
+  <p>
+   <a class="btn outline" href="https://www.facebook.com/share/1JS2rJkA2K/" target="_blank" rel="noopener">
+    Facebook Page
+   </a>
+  </p>
+ </div>
+</section>
+
 </main>
 
 <footer>
  <div class="brand">SK GLOBAL MARKET</div>
  <p>Pakistan • Gulf • Europe • Worldwide</p>
- <p>© <span id="year"></span> SK Globaal  window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
+ <p>© <span id="year"></span> SK Global Market</p>
+ <p>Management Audit Officer — Shahzad Khan</p>
+</footer>
+
 <script>
-/*
-  DATABASE CONNECTION:
-  Add your Supabase Project URL and anon public key here.
-  Never put a service_role key in this public website.
+/* SUPABASE DATABASE CONNECTION
+   Replace the two values below with your actual project credentials.
+   Never use a service_role key on a public website.
 */
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
 
 let db = null;
-if (window.supabase && 
-  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";    startsWith("https://") &&
+
+if (
+ window.supabase &&
+ SUPABASE_URL.startsWith("https://") &&
+ SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+) {
+ db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+ );
+}
+
 let products = [];
-let cart = JSON.parse(localStorage.getItem("skgm_cart") || "[]");
 
-document.getElementById("year").textContent = new Date().getFullYear();
+let cart = [];
+try {
+ cart = JSON.parse(localStorage.getItem("skgm_cart") || "[]");
+ if (!Array.isArray(cart)) cart = [];
+} catch (e) {
+ cart = [];
+}
 
-function money(n){return "PKR " + Number(n || 0).toLocaleString("en-PK");}
-function safe(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("year").textContent =
+ new Date().getFullYear();
 
-function chooseCategory(c){
- document.getElementById("categoryFilter").value=c;
+function money(n) {
+ return "PKR " + Number(n || 0).toLocaleString("en-PK");
+}
+
+function safe(s) {
+ return String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function chooseCategory(category) {
+ document.getElementById("categoryFilter").value = category;
  renderProducts();
 }
 
-async function loadProducts(){
- if(!db){
-  document.getElementById("productStatus").textContent =
-   "Database connection is not configured yet. Live products will appear after Supabase setup.";
-  renderProducts(); return;
- }
- document.getElementById("productStatus").textContent="Loading marketplace products...";
- const {data,error}=await db.from("products")
-  .select("id,name,description,category,price,currency,image_url,stock,status")
-  .eq("status","active").order("created_at",{ascending:false}).limit(100);
- if(error){
-  document.getElementById("productStatus").textContent="Products database setup is still required: "+error.message;
+async function loadProducts() {
+ const status = document.getElementById("productStatus");
+
+ if (!db) {
+  status.textContent =
+   "Supabase credentials are not configured. Live products are unavailable.";
+  renderProducts();
   return;
  }
- products=data||[];
- document.getElementById("productStatus").textContent=products.length+" live products loaded.";
+
+ status.textContent = "Loading marketplace products...";
+
+ const { data, error } = await db
+  .from("products")
+  .select("id,name,description,category,price,currency,image_url,stock,status")
+  .eq("status", "active")
+  .order("created_at", { ascending: false })
+  .limit(100);
+
+ if (error) {
+  status.textContent =
+   "Products database error: " + error.message;
+  return;
+ }
+
+ products = data || [];
+
+ status.textContent =
+  products.length + " live products loaded.";
+
  renderProducts();
 }
 
-function renderProducts(){
- const q=document.getElementById("search").value.toLowerCase();
- const c=document.getElementById("categoryFilter").value;
- const list=products.filter(p=>
-  (c==="All"||p.category===c) &&
-  ((p.name||"").toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q))
+function renderProducts() {
+ const q = document.getElementById("search").value.toLowerCase();
+ const category = document.getElementById("categoryFilter").value;
+
+ const list = products.filter(p =>
+  (category === "All" || p.category === category) &&
+  (
+   (p.name || "").toLowerCase().includes(q) ||
+   (p.description || "").toLowerCase().includes(q)
+  )
  );
- document.getElementById("productList").innerHTML=list.length?list.map(p=>`
-  <article class="card product">
-   <img src="${safe(p.image_url||"")}" alt="${safe(p.name)}" onerror="this.style.display='none'">
-   <h3>${safe(p.name)}</h3>
-   <p class="muted">${safe(p.description||"")}</p>
-   <div class="price">${safe(p.currency||"PKR")} ${Number(p.price||0).toLocaleString()}</div>
-   <p class="muted">Available: ${Number(p.stock||0)}</p>
-   <button onclick="addToCart('${safe(p.id)}')">Add to Cart</button>
-  </article>`).join(""):'<p class="muted">No products found. Live products will show here when sellers add approved products.</p>';
+
+ document.getElementById("productList").innerHTML =
+  list.length ? list.map(p => `
+   <article class="card product">
+    <img src="${safe(p.image_url || "")}"
+     alt="${safe(p.name)}"
+     onerror="this.style.display='none'">
+
+    <h3>${safe(p.name)}</h3>
+    <p class="muted">${safe(p.description || "")}</p>
+
+    <div class="price">
+     ${safe(p.currency || "PKR")}
+     ${Number(p.price || 0).toLocaleString()}
+    </div>
+
+    <p class="muted">Available: ${Number(p.stock || 0)}</p>
+
+    <button onclick="addToCart('${safe(p.id)}')">
+     Add to Cart
+    </button>
+   </article>
+  `).join("") :
+  '<p class="muted">No products found. Approved products will appear here.</p>';
 }
 
-function addToCart(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
- const item=cart.find(x=>String(x.id)===String(id));
- if(item)item.qty++;else cart.push({id:p.id,name:p.name,price:Number(p.price),currency:p.currency||"PKR",qty:1});
+function addToCart(id) {
+ const p = products.find(x => String(x.id) === String(id));
+ if (!p) return;
+
+ const item = cart.find(x => String(x.id) === String(id));
+
+ if (item) item.qty++;
+ else {
+  cart.push({
+   id:p.id,
+   name:p.name,
+   price:Number(p.price),
+   currency:p.currency || "PKR",
+   qty:1
+  });
+ }
+
  saveCart();
 }
-function saveCart(){
- localStorage.setItem("skgm_cart",JSON.stringify(cart));
- document.getElementById("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
- document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`
-  <p>${safe(x.name)} — ${x.qty} × ${money(x.price)}
-  <button class="outline" onclick="removeCart('${safe(x.id)}')">Remove</button></p>`).join(""):"Your cart is empty.";
- document.getElementById("cartTotal").textContent=cart.length?
-  money(cart.reduce((n,x)=>n+x.price*x.qty,0)):"";
-}
-function removeCart(id){cart=cart.filter(x=>String(x.id)!==String(id));saveCart();}
-function checkout(){
- if(!cart.length){alert("Your cart is empty.");return;}
- if(!db){alert("Secure checkout is not connected yet. Database setup is required before placing real orders.");return;}
- alert("Your cart is ready. Secure order processing must be configured before checkout can be enabled.");
+
+function saveCart() {
+ localStorage.setItem("skgm_cart", JSON.stringify(cart));
+
+ document.getElementById("cartCount").textContent =
+  cart.reduce((n, x) => n + x.qty, 0);
+
+ document.getElementById("cartItems").innerHTML =
+  cart.length ? cart.map(x => `
+   <p>
+    ${safe(x.name)} — ${x.qty} × ${money(x.price)}
+    <button class="outline" onclick="removeCart('${safe(x.id)}')">
+     Remove
+    </button>
+   </p>
+  `).join("") : "Your cart is empty.";
+
+ document.getElementById("cartTotal").textContent =
+  cart.length ?
+   money(cart.reduce((n, x) => n + x.price * x.qty, 0)) :
+   "";
 }
 
-function calculate(){
- const amount=Math.max(0,Number(document.getElementById("saleAmount").value)||0);
- document.getElementById("marketShare").textContent=money(amount*.10);
- document.getElementById("sellerShare").textContent=money(amount*.90);
+function removeCart(id) {
+ cart = cart.filter(x => String(x.id) !== String(id));
+ saveCart();
 }
 
-document.getElementById("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!db){document.getElementById("authStatus").textContent="Connect Supabase first.";return;}
- const email=document.getElementById("authEmail").value;
- const password=document.getElementById("authPassword").value;
- const {error}=await db.auth.signInWithPassword({email,password});
- document.getElementById("authStatus").textContent=error?error.message:"Signed in successfully.";
-});
-async function signUp(){
- if(!db){document.getElementById("authStatus").textContent="Connect Supabase first.";return;}
- const email=document.getElementById("authEmail").value;
- const password=document.getElementById("authPassword").value;
- if(!email||!password){document.getElementById("authStatus").textContent="Enter email and password.";return;}
- const {error}=await db.auth.signUp({email,password});
- document.getElementById("authStatus").textContent=error?error.message:"Account created. Check your email if confirmation is required.";
-}
-async function signOut(){
- if(!db){document.getElementById("authStatus").textContent="Connect Supabase first.";return;}
- const {error}=await db.auth.signOut();
- document.getElementById("authStatus").textContent=error?error.message:"Signed out.";
-}
-
-document.getElementById("sellerForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const f=new FormData(e.target);
- const data=Object.fromEntries(f.entries());
- if(!db){
-  document.getElementById("sellerStatus").textContent="Database connection is required to save seller applications. Please configure Supabase first.";
+function checkout() {
+ if (!cart.length) {
+  alert("Your cart is empty.");
   return;
  }
- const {data:userData}=await db.auth.getUser();
- if(!userData.user){
-  document.getElementById("sellerStatus").textContent="Please create an account or sign in before applying.";
+
+ if (!db) {
+  alert("Secure checkout is not connected yet.");
   return;
  }
- const {error}=await db.from("seller_applications").insert({
-  user_id:userData.user.id,
-  shop_name:data.shop_name,
-  owner_name:data.owner_name,
-  email:data.email,
-  country:data.country,
-  whatsapp:data.whatsapp,
-  description:data.description,
-  status:"pending"
+
+ alert(
+  "Your cart is ready. Secure order processing must be configured before checkout."
+ );
+}
+
+function calculate() {
+ const amount = Math.max(
+  0,
+  Number(document.getElementById("saleAmount").value) || 0
+ );
+
+ document.getElementById("marketShare").textContent =
+  money(amount * 0.10);
+
+ document.getElementById("sellerShare").textContent =
+  money(amount * 0.90);
+}
+
+document.getElementById("authForm").addEventListener(
+ "submit", async e => {
+  e.preventDefault();
+
+  if (!db) {
+   document.getElementById("authStatus").textContent =
+    "Connect Supabase first.";
+   return;
+  }
+
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+
+  const { error } = await db.auth.signInWithPassword({
+   email,
+   password
+  });
+
+  document.getElementById("authStatus").textContent =
+   error ? error.message : "Signed in successfully.";
+ }
+);
+
+async function signUp() {
+ if (!db) {
+  document.getElementById("authStatus").textContent =
+   "Connect Supabase first.";
+  return;
+ }
+
+ const email = document.getElementById("authEmail").value;
+ const password = document.getElementById("authPassword").value;
+
+ if (!email || !password) {
+  document.getElementById("authStatus").textContent =
+   "Enter email and password.";
+  return;
+ }
+
+ const { error } = await db.auth.signUp({
+  email,
+  password
  });
- document.getElementById("sellerStatus").textContent=error?
-  "Application could not be saved: "+error.message:
-  "Your seller application has been submitted for review.";
- if(!error)e.target.reset();
-});
+
+ document.getElementById("authStatus").textContent =
+  error ? error.message :
+  "Account created. Check your email if confirmation is required.";
+}
+
+async function signOut() {
+ if (!db) {
+  document.getElementById("authStatus").textContent =
+   "Connect Supabase first.";
+  return;
+ }
+
+ const { error } = await db.auth.signOut();
+
+ document.getElementById("authStatus").textContent =
+  error ? error.message : "Signed out.";
+}
+
+document.getElementById("sellerForm").addEventListener(
+ "submit", async e => {
+  e.preventDefault();
+
+  const status = document.getElementById("sellerStatus");
+
+  if (!db) {
+   status.textContent =
+    "Database connection is required to save seller applications.";
+   return;
+  }
+
+  const { data: userData, error: userError } =
+   await db.auth.getUser();
+
+  if (userError || !userData.user) {
+   status.textContent =
+    "Please create an account or sign in before applying.";
+   return;
+  }
+
+  const f = new FormData(e.target);
+  const data = Object.fromEntries(f.entries());
+
+  const { error } = await db.from("seller_applications").insert({
+   user_id:userData.user.id,
+   shop_name:data.shop_name,
+   owner_name:data.owner_name,
+   email:data.email,
+   country:data.country,
+   whatsapp:data.whatsapp,
+   description:data.description,
+   status:"pending"
+  });
+
+  status.textContent = error ?
+   "Application could not be saved: " + error.message :
+   "Your seller application has been submitted for review.";
+
+  if (!error) e.target.reset();
+ }
+);
 
 saveCart();
 loadProducts();
 </script>
+
 </body>
 </html>
