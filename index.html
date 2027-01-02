@@ -63,7 +63,7 @@ footer{text-align:center;padding:35px 15px;color:#aaa;font-size:12px}
    <a href="#products">Shop</a><a href="#seller">Open a Shop</a>
    <a href="#account">Account</a><a href="#cart">Cart (<span id="cartCount">0</span>)</a>
    <a href="#contact">Contact</a>
-  </nav>
+  </nav>³in 
  </div>
 </header>
 
@@ -191,7 +191,8 @@ const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
 
 let db = null;
-if (window.supabase && SUPABASE_URL.startsWith("https://") &&
+if (window.supabase && 
+  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";    startsWith("https://") &&
     SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_PUBLIC_KEY") {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
