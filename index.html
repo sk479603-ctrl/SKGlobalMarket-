@@ -178,9 +178,8 @@ footer{text-align:center;padding:35px 15px;color:#aaa;font-size:12px}
 <footer>
  <div class="brand">SK GLOBAL MARKET</div>
  <p>Pakistan • Gulf • Europe • Worldwide</p>
- <p>© <span id="year"></span> SK Global Market. All rights reserved.</p>
-</footer>
-
+ <p>© <span id="year"></span> SK Globaal  window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
 <script>
 /*
   DATABASE CONNECTION:
@@ -193,10 +192,6 @@ const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
 let db = null;
 if (window.supabase && 
   const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";    startsWith("https://") &&
-    SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_PUBLIC_KEY") {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
-
 let products = [];
 let cart = JSON.parse(localStorage.getItem("skgm_cart") || "[]");
 
